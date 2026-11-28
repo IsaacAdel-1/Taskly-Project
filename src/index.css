@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+
+  --font-sans: "Inter Variable", sans-serif;
+
+  /* Display */
+  --text-display-medium: 2.25rem;
+  --text-display-medium--line-height: 2.5rem;
+  --text-display-medium--letter-spacing: -0.5px;
+  --text-display-medium--font-weight: 600;
+
+  /* Heading */
+  --text-h1: 1.875rem;
+  --text-h1--line-height: 2.25rem;
+  --text-h1--letter-spacing: -0.4px;
+  --text-h1--font-weight: 600;
+
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 2rem;
+  --text-h2--letter-spacing: -0.3px;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3--letter-spacing: -0.2px;
+  --text-h3--font-weight: 700;
+
+  --text-h3-2: 1.125rem;
+  --text-h3-2--line-height: 1.75rem;
+  --text-h3-2--font-weight: 600;
+
+  /* Body */
+  --text-body-large: 1rem;
+  --text-body-large--line-height: 1.5rem;
+  --text-body-large--font-weight: 400;
+
+  --text-body-medium: 0.875rem;
+  --text-body-medium--line-height: 1.25rem;
+  --text-body-medium--font-weight: 500;
+
+  --text-body-medium-2: 0.875rem;
+  --text-body-medium-2--line-height: 1.25rem;
+  --text-body-medium-2--font-weight: 400;
+
+  --text-body-medium-3: 0.875rem;
+  --text-body-medium-3--line-height: 1.25rem;
+  --text-body-medium-3--font-weight: 500;
+
+  --text-body-small: 0.75rem;
+  --text-body-small--line-height: 1.125rem;
+  --text-body-small--font-weight: 500;
+
+  --text-body-small-2: 0.75rem;
+  --text-body-small-2--line-height: 1.125rem;
+  --text-body-small-2--font-weight: 400;
+
+  /* Label */
+  --text-label-large: 1rem;
+  --text-label-large--line-height: 1.5rem;
+  --text-label-large--font-weight: 700;
+
+  --text-label-medium: 0.875rem;
+  --text-label-medium--line-height: 1.25rem;
+  --text-label-medium--font-weight: 600;
+
+  --text-label-medium-2: 0.75rem;
+  --text-label-medium-2--line-height: 1rem;
+  --text-label-medium-2--font-weight: 700;
+
+  /* Caption */
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 700;
+
+  --text-caption-2: 0.6875rem;
+  --text-caption-2--line-height: 1rem;
+  --text-caption-2--font-weight: 400;
+
+  /* Micro */
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.9375rem;
+  --text-micro--font-weight: 700;
+
+  --text-micro-2: 0.625rem;
+  --text-micro-2--line-height: 0.9375rem;
+  --text-micro-2--font-weight: 400;
+
+  --text-micro-3: 0.5625rem;
+  --text-micro-3--line-height: 0.875rem;
+  --text-micro-3--font-weight: 700;
+
+  --text-micro-4: 0.5rem;
+  --text-micro-4--line-height: 0.75rem;
+  --text-micro-4--font-weight: 700;
+
+  --text-micro-5: 0.4375rem;
+  --text-micro-5--line-height: 0.65625rem;
+  --text-micro-5--font-weight: 700;
+  
+  /* Navy */
+  --color-navy-950: #020617;
+  --color-navy-900: #041B3C;
+  --color-navy-800: #091C35;
+  --color-navy-700: #001848;
+
+  /* Brand */
+  --color-brand: #003D9B;
+  --color-brand-500: #0052CC;
+  --color-brand-400: #0C56D0;
+  --color-brand-300: #B2C5FF;
+  --color-brand-200: #CDDDFF;
+  --color-brand-100: #D7E2FF;
+  --color-brand-50: #DAE2FF;
+
+  /* Blue tints */
+  --color-tint-100: #D6E3FF;
+  --color-tint-200: #E0E8FF;
+  --color-tint-300: #E8EDFF;
+  --color-tint-400: #F1F3FF;
+
+  /* Ink (grays) */
+  --color-ink-900: #0F172A;
+  --color-ink-800: #222529;
+  --color-ink-700: #434654;
+  --color-ink-600: #4F5F7B;
+  --color-ink-550: #51617E;
+  --color-ink-500: #64748B;
+  --color-ink-450: #6B7280;
+  --color-ink-400: #737685;
+  --color-ink-350: #8C97A7;
+  --color-ink-300: #94A3B8;
+  --color-ink-250: #C1C1C1;
+  --color-ink-200: #C3C6D6;
+  --color-ink-150: #CBD5E1;
+  --color-ink-100: #E2E8F0;
+  --color-ink-75: #F0F0F0;
+  --color-ink-50: #F0F1F5;
+
+  /* Canvas (backgrounds) */
+  --color-canvas: #F9F9FF;
+  --color-canvas-alt: #FAFAFA;
+
+  /* Error */
+  --color-error: #BA1A1A;
+  --color-error-dark: #93000A;
+  --color-error-light: #FFDAD6;
+
+  /* Success */
+  --color-success: #006844;
+  --color-success-light: #65DCA4;
+  --color-success-lighter: #82F9BE;
+  --color-success-dark: #005235;
+  --color-success-darker: #004E32;
+  --color-success-darkest: #002113;
+
+  /* ============ Alpha variants ============ */
+
+  /* navy-900 */
+  --color-navy-900-a70: color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+  --color-navy-900-a60: color-mix(in srgb, var(--color-navy-900) 60%, transparent);
+  --color-navy-900-a40: color-mix(in srgb, var(--color-navy-900) 40%, transparent);
+  --color-navy-900-a30: color-mix(in srgb, var(--color-navy-900) 30%, transparent);
+  --color-navy-900-a20: color-mix(in srgb, var(--color-navy-900) 20%, transparent);
+
+  /* ink-200 */
+  --color-ink-200-a50: color-mix(in srgb, var(--color-ink-200) 50%, transparent);
+  --color-ink-200-a30: color-mix(in srgb, var(--color-ink-200) 30%, transparent);
+  --color-ink-200-a20: color-mix(in srgb, var(--color-ink-200) 20%, transparent);
+  --color-ink-200-a15: color-mix(in srgb, var(--color-ink-200) 15%, transparent);
+  --color-ink-200-a10: color-mix(in srgb, var(--color-ink-200) 10%, transparent);
+
+  /* ink-700 */
+  --color-ink-700-a80: color-mix(in srgb, var(--color-ink-700) 80%, transparent);
+  --color-ink-700-a70: color-mix(in srgb, var(--color-ink-700) 70%, transparent);
+  --color-ink-700-a60: color-mix(in srgb, var(--color-ink-700) 60%, transparent);
+  --color-ink-700-a50: color-mix(in srgb, var(--color-ink-700) 50%, transparent);
+  --color-ink-700-a40: color-mix(in srgb, var(--color-ink-700) 40%, transparent);
+
+  /* ink-400 */
+  --color-ink-400-a60: color-mix(in srgb, var(--color-ink-400) 60%, transparent);
+  --color-ink-400-a40: color-mix(in srgb, var(--color-ink-400) 40%, transparent);
+
+  /* ink-600 */
+  --color-ink-600-a60: color-mix(in srgb, var(--color-ink-600) 60%, transparent);
+  --color-ink-600-a50: color-mix(in srgb, var(--color-ink-600) 50%, transparent);
+
+  /* ink-100 */
+  --color-ink-100-a50: color-mix(in srgb, var(--color-ink-100) 50%, transparent);
+
+  /* brand */
+  --color-brand-a30: color-mix(in srgb, var(--color-brand) 30%, transparent);
+  --color-brand-a20: color-mix(in srgb, var(--color-brand) 20%, transparent);
+  --color-brand-a10: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  --color-brand-a5: color-mix(in srgb, var(--color-brand) 5%, transparent);
+
+  /* brand-500 */
+  --color-brand-500-a20: color-mix(in srgb, var(--color-brand-500) 20%, transparent);
+  --color-brand-500-a10: color-mix(in srgb, var(--color-brand-500) 10%, transparent);
+
+  /* brand-50 */
+  --color-brand-50-a20: color-mix(in srgb, var(--color-brand-50) 20%, transparent);
+
+  /* tints */
+  --color-tint-400-a50: color-mix(in srgb, var(--color-tint-400) 50%, transparent);
+  --color-tint-400-a30: color-mix(in srgb, var(--color-tint-400) 30%, transparent);
+  --color-tint-300-a50: color-mix(in srgb, var(--color-tint-300) 50%, transparent);
+  --color-tint-200-a30: color-mix(in srgb, var(--color-tint-200) 30%, transparent);
+
+  /* canvas */
+  --color-canvas-a80: color-mix(in srgb, var(--color-canvas) 80%, transparent);
+  --color-canvas-a20: color-mix(in srgb, var(--color-canvas) 20%, transparent);
+
+  /* white / black (من غير تعريف white و black نفسهم) */
+  --color-white-a70: color-mix(in srgb, white 70%, transparent);
+  --color-white-a40: color-mix(in srgb, white 40%, transparent);
+  --color-black-a10: color-mix(in srgb, black 10%, transparent);
+
+  /* error */
+  --color-error-a10: color-mix(in srgb, var(--color-error) 10%, transparent);
+  --color-error-light-a20: color-mix(in srgb, var(--color-error-light) 20%, transparent);
+  --color-error-light-a10: color-mix(in srgb, var(--color-error-light) 10%, transparent);
+
+  /* success */
+  --color-success-a10: color-mix(in srgb, var(--color-success) 10%, transparent);
+  --color-success-lighter-a30: color-mix(in srgb, var(--color-success-lighter) 30%, transparent);
+  --color-success-dark-a60: color-mix(in srgb, var(--color-success-dark) 60%, transparent);
+  --color-success-dark-a10: color-mix(in srgb, var(--color-success-dark) 10%, transparent);
+}
