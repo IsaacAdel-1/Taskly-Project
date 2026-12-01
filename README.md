@@ -46,14 +46,26 @@ Screenshots are stored in [`docs/screenshots/`](docs/screenshots).
 | 17  | DatePicker           | Date field with a calendar icon                                                         | Create Epic, Epic Details, Add Task, Task Details (Deadline / Due Date)                 | [Screenshot](docs/screenshots/select-datepicker.png)     |
 | 18  | SearchInput          | Input with a search icon that filters a list                                            | Project Epics, Tasks Board (Desktop & Mobile)                                           | [Screenshot](docs/screenshots/search-input.png)          |
 
+| #   | Component            | Description                                                                             | Used In                                                                                 | Screenshot                                               |
+| --- | -------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 10  | FormField            | Wraps any input with its label, required `*` or "Optional" tag, hint, and error message | All forms                                                                               | [Screenshot](docs/screenshots/field-error.png)           |
+| 11  | Input                | Text input; can have a leading or trailing icon                                         | Sign Up, Login, Forgot Password, Add/Edit Project, Create Epic, Add Task, Invite Member | [Screenshot](docs/screenshots/input.png)                 |
+| 12  | PasswordInput        | Input with a show/hide eye toggle                                                       | Sign Up, Login, Reset Password                                                          | [Screenshot](docs/screenshots/password-input.png)        |
+| 13  | PasswordRequirements | Checklist that ticks each password rule as the user types                               | Sign Up, Reset Password                                                                 | [Screenshot](docs/screenshots/password-requirements.png) |
+| 14  | Textarea             | Multi-line input with an optional character counter (`0 / 500`)                         | Add/Edit Project, Create Epic, Add Task, Task Details, Epic Details                     | [Screenshot](docs/screenshots/textarea.png)              |
+| 15  | Select               | Dropdown for picking one option                                                         | Add Task, Task Details (Status, Epic), Weekly Planner filters                           | [Screenshot](docs/screenshots/filter-select.png)         |
+| 16  | MemberSelect         | Select whose options show a member's avatar and name                                    | Create Epic, Epic Details, Add Task, Task Details (Assignee)                            | [Screenshot](docs/screenshots/select-datepicker.png)     |
+| 17  | DatePicker           | Date field with a calendar icon                                                         | Create Epic, Epic Details, Add Task, Task Details (Deadline / Due Date)                 | [Screenshot](docs/screenshots/select-datepicker.png)     |
+| 18  | SearchInput          | Input with a search icon that filters a list                                            | Project Epics, Tasks Board (Desktop & Mobile)                                           | [Screenshot](docs/screenshots/search-input.png)          |
+
 ### Actions
 
-| #   | Component      | Description                                                  | Used In                          | Screenshot                                        |
-| --- | -------------- | ------------------------------------------------------------ | -------------------------------- | ------------------------------------------------- |
+| #   | Component      | Description                                                         | Used In                          | Screenshot                                        |
+| --- | -------------- | ------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------- |
 | 19  | Button         | Main action button with several variants (primary, secondary, etc.) | Every screen                     | [Screenshot](docs/screenshots/button-primary.png) |
-| 20  | FAB            | Floating round "+" button for the main action on mobile      | Members (Mobile), Epics (Mobile) | [Screenshot](docs/screenshots/fab.png)            |
-| 21  | BackLink       | "← Back to log in" link                                      | Forgot Password, Reset Password  | [Screenshot](docs/screenshots/back-link.png)      |
-| 22  | CopyLinkButton | Copies the item's URL to the clipboard                       | Epic Details, Task Details       | [Screenshot](docs/screenshots/copy-link.png)      |
+| 20  | FAB            | Floating round "+" button for the main action on mobile             | Members (Mobile), Epics (Mobile) | [Screenshot](docs/screenshots/fab.png)            |
+| 21  | BackLink       | "← Back to log in" link                                             | Forgot Password, Reset Password  | [Screenshot](docs/screenshots/back-link.png)      |
+| 22  | CopyLinkButton | Copies the item's URL to the clipboard                              | Epic Details, Task Details       | [Screenshot](docs/screenshots/copy-link.png)      |
 
 ### Data Display
 

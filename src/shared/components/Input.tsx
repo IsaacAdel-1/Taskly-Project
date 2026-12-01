@@ -1,8 +1,8 @@
 import type { ComponentProps, ComponentType, SVGProps } from "react";
 import { twMerge } from "tailwind-merge";
+import clsx from "clsx";
 
 type Input = ComponentProps<"input"> & {
-  label?: string;
   error?: string;
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   placeholder?: string;
@@ -12,11 +12,10 @@ type Input = ComponentProps<"input"> & {
 };
 
 export default function Input({
-  label,
   error,
   icon: Icon,
   placeholder,
-  iconPosition,
+  iconPosition = "start",
   type,
   className,
   ...props
@@ -24,17 +23,15 @@ export default function Input({
   const inputId = props.name;
   return (
     <div>
-      {label && <label htmlFor={inputId}>{label}</label>}
-      {Icon && iconPosition === "start" && <Icon />}
+      {Icon && iconPosition === "start" && <Icon className="" />}
       <input
         placeholder={placeholder}
-        className={twMerge("px-4", className)}
+        className={twMerge(clsx("px-4", className, error && "ring-error"))}
         type={type}
         {...props}
         id={inputId}
       />
       {Icon && iconPosition === "end" && <Icon />}
-      {error && <p className="text-sm text-error">{error}</p>}
     </div>
   );
 }
