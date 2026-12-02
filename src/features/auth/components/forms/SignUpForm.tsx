@@ -1,5 +1,3 @@
-// import Logo from "@/assets/icons/Logo.svg?react";
-import Logo from "../../../../assets/icons/Logo.svg?react";
 import FormField from "../../../../shared/components/FormField";
 import Input from "../../../../shared/components/Input";
 import z from "zod";
@@ -8,6 +6,12 @@ import { useForm } from "react-hook-form";
 import Checked from "../../../../assets/icons/checked.svg?react";
 import Circle from "../../../../assets/icons/circle.svg?react";
 import { apiClient } from "../../../../shared/lib/apiClient";
+
+// import { useNavigate } from "react-router";
+import { toast } from "sonner";
+import AuthHeader from "../AuthHeader";
+import Button from "../../../../shared/components/Button";
+
 export default function SignUpForm() {
   const signUpSchema = z
     .object({
@@ -35,11 +39,13 @@ export default function SignUpForm() {
       message: "Password should = Confirm password",
       path: ["confirmPassword"],
     });
+  // const navigate = useNavigate();
   type SignUpForm = z.infer<typeof signUpSchema>;
   const {
     register,
     handleSubmit,
     watch,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpForm>({
     resolver: zodResolver(signUpSchema),
@@ -64,25 +70,31 @@ export default function SignUpForm() {
       met: /[^A-Za-z0-9\s]/.test(password),
     },
   ];
-  const onSubmit = (data: SignUpForm) => {
-    const body = {
-      email: data.email,
-      password: data.password,
-      data: { name: data.name, jobTitle: data.jobTitle },
-    };
-    apiClient("/sign-up", "POST", body);
+  const onSubmit = async (data: SignUpForm) => {
+    try {
+      const body = {
+        email: data.email,
+        password: data.password,
+        data: {
+          name: data.name,
+
+          ...(data.jobTitle && { job_title: data.jobTitle }),
+        },
+      };
+      await apiClient("/auth/v1/signup", "POST", body);
+      // navigate("/login");
+      toast.success("Account created successfully");
+    } catch (error) {
+      setError("root", { message: (error as Error).message });
+      toast.error(errors.root?.message);
+    }
   };
   return (
     <div className="">
-      <header className="flex items-center gap-2 py-6.5 ps-10">
-        <Logo />
-        <p className="text-[20px] font-bold tracking-[-.2px] text-navy-700">
-          TASKLY
-        </p>
-      </header>
+      <AuthHeader />
       <div className="flex flex-col items-center justify-center">
         <form
-          className="mt-4 px-12 pt-12 pb-4 shadow-sm max-[650px]:max-w-97.5 max-[650px]:px-6"
+          className="mt-4 px-12 pt-12 pb-4 shadow-sm max-md:max-w-97.5 max-md:px-6"
           onSubmit={handleSubmit(onSubmit)}
         >
           <div className="flex flex-col gap-2 px-17.5 pb-10">
@@ -104,7 +116,7 @@ export default function SignUpForm() {
               <Input
                 {...register("name")}
                 placeholder="Enter your full name"
-                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-[650px]:w-85.5"
+                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-md:w-85.5"
               />
             </FormField>
 
@@ -116,7 +128,7 @@ export default function SignUpForm() {
               <Input
                 {...register("email")}
                 placeholder="yourname@company.com"
-                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-[650px]:w-85.5"
+                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-md:w-85.5"
               />
             </FormField>
 
@@ -128,7 +140,7 @@ export default function SignUpForm() {
               <Input
                 {...register("jobTitle")}
                 placeholder="e.g. Project Manager"
-                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-[650px]:w-85.5"
+                className="h-12 w-120 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-md:w-85.5"
               />
             </FormField>
 
@@ -143,7 +155,7 @@ export default function SignUpForm() {
                   {...register("password")}
                   type="password"
                   placeholder="Password"
-                  className="h-12 w-58 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-[650px]:w-85.5"
+                  className="h-12 w-58 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-md:w-85.5"
                 />
               </FormField>
 
@@ -157,7 +169,7 @@ export default function SignUpForm() {
                   {...register("confirmPassword")}
                   type="password"
                   placeholder="Repeat your password"
-                  className="h-12 w-58 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-[650px]:w-85.5"
+                  className="h-12 w-58 rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400 max-md:w-85.5"
                 />
               </FormField>
 
@@ -175,9 +187,10 @@ export default function SignUpForm() {
               </div>
             </div>
 
-            <button className="rounded-lg bg-linear-to-r from-brand to-brand-500 py-3 font-bold text-canvas-alt">
-              Create Account
-            </button>
+            <Button
+              label="Create Account"
+              style="text-canvas-alt font-bold rounded-lg"
+            />
           </div>
           <p className="text-14px mt-8 text-center text-ink-600">
             Already have an account?{" "}
