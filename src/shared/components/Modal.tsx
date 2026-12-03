@@ -13,7 +13,7 @@ export default function Modal({
 }: ModalProps) {
   return (
     <div
-      className={`fixed inset-0 bg-black/25 ${!isDialogOpen && "hidden"}`}
+      className={`fixed inset-0 z-10 bg-white/50 ${!isDialogOpen && "hidden"}`}
       onClick={() => setIsDialogOpen(false)}
     >
       <div
