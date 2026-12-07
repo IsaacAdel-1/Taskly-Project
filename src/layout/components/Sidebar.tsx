@@ -5,6 +5,7 @@ import ActiveProjectNav from "./ActiveProjectNav";
 import { twMerge } from "tailwind-merge";
 import LeftArrow from "../../assets/icons/RightArrow.svg?react";
 import Logout from "../../assets/icons/Logoutsvg.svg?react";
+import ThreeDashes from "../../assets/icons/threeDashes.svg?react";
 
 export default function Sidebar({
   OpenSidebar,
@@ -26,12 +27,18 @@ export default function Sidebar({
     >
       <div>
         <header className="mb-8 flex items-center gap-2 px-2 py-1">
-          <Logo />
+          <Logo className="" />
           <h2
             className={`text-[20px] font-bold text-navy-700 ${!OpenSidebar && "hidden"}`}
           >
             TASKLY
           </h2>
+          <div
+            className={`${OpenSidebar ? "md:ms-20" : "ms-2.75"} cursor-pointer p-1`}
+            onClick={() => setOpenSidebar((prev) => !prev)}
+          >
+            <ThreeDashes />
+          </div>
         </header>
 
         <div>

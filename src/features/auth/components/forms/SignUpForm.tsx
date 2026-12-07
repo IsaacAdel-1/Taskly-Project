@@ -11,6 +11,7 @@ import { apiClient } from "../../../../shared/lib/apiClient";
 import { toast } from "sonner";
 import AuthHeader from "../AuthHeader";
 import Button from "../../../../shared/components/Button";
+import { Link } from "react-router";
 
 export default function SignUpForm() {
   const signUpSchema = z
@@ -190,16 +191,17 @@ export default function SignUpForm() {
             <Button
               label="Create Account"
               style="text-canvas-alt font-bold rounded-lg"
+              disabled={isSubmitting}
             />
           </div>
           <p className="text-14px mt-8 text-center text-ink-600">
             Already have an account?{" "}
-            <button
+            <Link
+              to="/login"
               className="text-[14px] font-semibold text-navy-700"
-              disabled={isSubmitting}
             >
               Log in
-            </button>
+            </Link>
           </p>
         </form>
       </div>
