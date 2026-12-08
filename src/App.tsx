@@ -3,14 +3,14 @@ import "./App.css";
 import { Toaster } from "sonner";
 import { BrowserRouter } from "react-router";
 
-import Layout from "./layout/pages/Layout";
+import Router from "./router/router";
 
 function App() {
   return (
     <>
       <BrowserRouter>
         <Toaster position="top-center" richColors />
-        <Layout />
+        <Router />
       </BrowserRouter>
     </>
   );

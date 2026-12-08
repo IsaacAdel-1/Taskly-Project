@@ -1,8 +1,8 @@
 import { Navigate, Outlet } from "react-router";
-import { getSession } from "../features/auth/lib/session";
+import { getCookie } from "../features/auth/lib/getFromCookies";
 
 export default function GuestRoute() {
-  const user = getSession();
+  const user = getCookie("user_name");
 
   if (!user) return <Outlet />;
   return <Navigate to="/projects" replace />;

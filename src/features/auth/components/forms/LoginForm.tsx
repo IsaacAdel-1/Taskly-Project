@@ -6,6 +6,7 @@ import AuthHeader from "../AuthHeader";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { apiClient } from "../../../../shared/lib/apiClient";
+import { Link, useNavigate } from "react-router";
 
 export default function LoginForm() {
   const LoginSchema = z.object({
@@ -20,7 +21,7 @@ export default function LoginForm() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({ resolver: zodResolver(LoginSchema) });
-
+  const navigate = useNavigate();
   const onSubmit = async (data: LoginForm) => {
     try {
       const body = { email: data.email, password: data.password };
@@ -30,15 +31,13 @@ export default function LoginForm() {
         body,
       );
 
-      const storage = data.rememberMe ? localStorage : sessionStorage;
-      storage.setItem("user", JSON.stringify(response));
-      if (storage === localStorage) {
-        const ONE_MONTH = 30 * 24 * 60 * 60 * 1000;
-        localStorage.setItem(
-          "session_expires_at",
-          String(Date.now() + ONE_MONTH),
-        );
-      }
+      const maxAge = data.rememberMe ? "; max-age=2592000" : "";
+
+      document.cookie = `access_token=${response.access_token}; max-age=${response.expires_in}; path=/`;
+      document.cookie = `refresh_token=${response.refresh_token}${maxAge}; path=/`;
+      document.cookie = `user_name=${encodeURIComponent(response.user.user_metadata.name)}${maxAge}; path=/`;
+      document.cookie = `job_title=${encodeURIComponent(response.user.user_metadata.job_title ?? "")}${maxAge}; path=/`;
+      navigate("/projects");
     } catch (error) {
       setError("root", { message: "Invalid email or password" });
     }
@@ -102,13 +101,18 @@ export default function LoginForm() {
             disabled={isSubmitting}
           />
         </form>
-
+        {errors.root && (
+          <p className="text-sm text-error">{errors.root.message}</p>
+        )}
         <p className="mt-16.5 text-center text-[14px] text-ink-600">
           Don't have an account?{" "}
-          <button className="cursor-pointer font-semibold text-navy-700">
+          <Link
+            to="/sign-up"
+            className="cursor-pointer font-semibold text-navy-700"
+          >
             {" "}
             Sign Up?
-          </button>
+          </Link>
         </p>
       </div>
     </div>
