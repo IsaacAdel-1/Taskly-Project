@@ -6,6 +6,8 @@ import { twMerge } from "tailwind-merge";
 import LeftArrow from "../../assets/icons/RightArrow.svg?react";
 import Logout from "../../assets/icons/Logoutsvg.svg?react";
 import ThreeDashes from "../../assets/icons/threeDashes.svg?react";
+import DeleteCookies from "../utils/DeleteCookies";
+import { Link } from "react-router";
 
 export default function Sidebar({
   OpenSidebar,
@@ -15,14 +17,15 @@ export default function Sidebar({
   setOpenSidebar: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const SidebarItems = [
-    { icon: <Folder />, label: "Projects" },
-    { icon: <BarCharts />, label: "My Statistics" },
+    { icon: <Folder />, label: "Projects", to: "/projects" },
+    { icon: <BarCharts />, label: "My Statistics", to: "/projects" },
   ];
   return (
     <div
       className={twMerge(
-        `fixed flex h-dvh w-[256px] flex-col justify-between bg-tint-400 p-4`,
-        `${!OpenSidebar && "w-19.75"}`,
+        `" fixed flex h-dvh w-[256px] flex-col justify-between bg-tint-400 p-4`,
+        `${!OpenSidebar && "max-md:hidden md:w-19.75"}`,
+        `max-md:hidden`,
       )}
     >
       <div>
@@ -34,7 +37,7 @@ export default function Sidebar({
             TASKLY
           </h2>
           <div
-            className={`${OpenSidebar ? "md:ms-20" : "ms-2.75"} cursor-pointer p-1`}
+            className={`${OpenSidebar ? "ms-20" : "ms-2.75"} cursor-pointer p-1`}
             onClick={() => setOpenSidebar((prev) => !prev)}
           >
             <ThreeDashes />
@@ -44,9 +47,14 @@ export default function Sidebar({
         <div>
           <ul className="flex flex-col gap-1">
             {SidebarItems.map((item) => (
-              <li className="flex cursor-pointer items-center gap-2 px-3 py-2.5">
-                <p>{item.icon}</p>
-                <p className={`${!OpenSidebar && "hidden"}`}>{item.label}</p>
+              <li>
+                <Link
+                  to={item.to}
+                  className="flex cursor-pointer items-center gap-2 px-3 py-2.5"
+                >
+                  <p>{item.icon}</p>
+                  <p className={`${!OpenSidebar && "hidden"}`}>{item.label}</p>
+                </Link>
               </li>
             ))}
           </ul>
@@ -56,18 +64,21 @@ export default function Sidebar({
           <ActiveProjectNav projectName="Isaac" OpenSidebar={OpenSidebar} />
         </div>
       </div>
+      {/* End Section of Sidebar */}
       <div className="flex flex-col">
         <button
           className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-[14px] text-navy-700"
           onClick={() => {
-            // console.log("collapse clicked");
             setOpenSidebar((prev) => !prev);
           }}
         >
           <LeftArrow />{" "}
           <p className={`${!OpenSidebar && "hidden"}`}> Collapse </p>
         </button>
-        <button className="flex items-center gap-3 px-3 py-2.5 text-[14px] text-error">
+        <button
+          className="flex items-center gap-3 px-3 py-2.5 text-[14px] text-error"
+          onClick={() => DeleteCookies()}
+        >
           <Logout />
           <p className={`${!OpenSidebar && "hidden"}`}> Logout </p>
         </button>

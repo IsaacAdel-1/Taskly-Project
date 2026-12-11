@@ -1,6 +1,5 @@
 import { twMerge } from "tailwind-merge";
 
-interface Avatar {}
 export default function Avatar({
   type,
   name,
