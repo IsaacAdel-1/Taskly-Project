@@ -1,27 +1,41 @@
 import { Link } from "react-router";
-import GreaterThanIcon from "@/assets/icons/GreaterThanIcon.svg?react";
+import GreaterThanIcon from "../../assets/icons/GreaterThanIcon.svg?react";
+import { twMerge } from "tailwind-merge";
 
-type BreadcrumbItem = {
+export type BreadcrumbItem = {
   label: string;
   href?: string;
 };
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <div className="flex gap-2 text-sm">
+    <div className="flex items-center gap-2 text-sm">
       {items.map((item, index) => (
-        <div key={index} className="flex gap-2">
+        <div key={index} className="flex items-center gap-2">
           {item.href ? (
-            <Link to={item.href} className="text-gray-500">
+            <Link
+              to={item.href}
+              className={twMerge(
+                index % 2 !== 0 && "font-bold text-navy-700",
+                "text-[12px] font-bold text-gray-500",
+              )}
+            >
               {item.label}
             </Link>
           ) : (
-            <span className="text-gray-900">{item.label}</span>
+            <span
+              className={twMerge(
+                `text-gray-900`,
+                index % 2 !== 0 && "font-bold text-navy-700",
+              )}
+            >
+              {item.label}
+            </span>
           )}
 
           {index < items.length - 1 && (
             <span>
-              <GreaterThanIcon className="h-1.5 w-1 text-slate-500" />
+              <GreaterThanIcon className="h-3 w-4 text-slate-500" />
             </span>
           )}
         </div>

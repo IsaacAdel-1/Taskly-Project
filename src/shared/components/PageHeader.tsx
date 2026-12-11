@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { Breadcrumb, type BreadcrumbItem } from "./Breadcrumb";
 
 type PageHeaderProps = {
   title: string;
   subtitle?: string;
-  breadcrumb?: ReactNode;
+  breadcrumb?: BreadcrumbItem[];
   actions?: ReactNode;
+  loading?: boolean;
 };
 
 export default function PageHeader({
@@ -12,10 +14,11 @@ export default function PageHeader({
   subtitle,
   breadcrumb,
   actions,
+  loading = false,
 }: PageHeaderProps) {
   return (
-    <div className="px-8 pt-8 pb-6">
-      <div className="mb-6">{breadcrumb}</div>
+    <div className="px-8 pb-6">
+      {breadcrumb && <Breadcrumb items={breadcrumb} />}
 
       <div className="flex items-end justify-between">
         <div>
@@ -24,7 +27,11 @@ export default function PageHeader({
           </p>
           <p className="text-[14px] text-ink-500">{subtitle}</p>
         </div>
-        <div>{actions}</div>
+        {loading ? (
+          <div className="h-10 w-52.25 rounded-xs bg-tint-300"></div>
+        ) : (
+          <div>{actions}</div>
+        )}
       </div>
     </div>
   );
