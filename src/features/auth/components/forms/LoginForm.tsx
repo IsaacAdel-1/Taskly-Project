@@ -7,6 +7,7 @@ import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { apiClient } from "../../../../shared/lib/apiClient";
 import { Link, useNavigate } from "react-router";
+import { setAuthCookies } from "../../utils/cookies";
 
 export default function LoginForm() {
   const LoginSchema = z.object({
@@ -31,19 +32,14 @@ export default function LoginForm() {
         body,
       );
 
-      const maxAge = data.rememberMe ? "; max-age=2592000" : "";
-
-      document.cookie = `access_token=${response.access_token}; max-age=${response.expires_in}; path=/`;
-      document.cookie = `refresh_token=${response.refresh_token}${maxAge}; path=/`;
-      document.cookie = `user_name=${encodeURIComponent(response.user.user_metadata.name)}${maxAge}; path=/`;
-      document.cookie = `job_title=${encodeURIComponent(response.user.user_metadata.job_title ?? "")}${maxAge}; path=/`;
+      setAuthCookies(response, data.rememberMe ?? false);
       navigate("/projects");
-    } catch (error) {
+    } catch {
       setError("root", { message: "Invalid email or password" });
     }
   };
   return (
-    <div className="">
+    <div>
       <AuthHeader />
       <div className="mx-auto mt-36.75 mb-20 w-120 p-12 shadow-sm">
         <header className="flex w-fit flex-col justify-center">

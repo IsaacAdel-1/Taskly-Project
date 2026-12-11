@@ -7,7 +7,7 @@ import Checked from "../../../../assets/icons/checked.svg?react";
 import Circle from "../../../../assets/icons/circle.svg?react";
 import { apiClient } from "../../../../shared/lib/apiClient";
 
-// import { useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import AuthHeader from "../AuthHeader";
 import Button from "../../../../shared/components/Button";
@@ -40,7 +40,7 @@ export default function SignUpForm() {
       message: "Password should = Confirm password",
       path: ["confirmPassword"],
     });
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   type SignUpForm = z.infer<typeof signUpSchema>;
   const {
     register,
@@ -83,7 +83,7 @@ export default function SignUpForm() {
         },
       };
       await apiClient("/auth/v1/signup", "POST", body);
-      // navigate("/login");
+      navigate("/login");
       toast.success("Account created successfully");
     } catch (error) {
       setError("root", { message: (error as Error).message });

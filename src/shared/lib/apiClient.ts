@@ -1,4 +1,4 @@
-import { getCookie } from "../../features/auth/lib/getFromCookies";
+import { getCookie } from "../../features/auth/utils/getFromCookies";
 
 const Base_URL = import.meta.env.VITE_SUPABASE_URL;
 const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;

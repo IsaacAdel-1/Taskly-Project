@@ -4,6 +4,7 @@ import LoginForm from "../features/auth/components/forms/LoginForm";
 import ProtectedRoute from "./ProtectedRoute";
 import GuestRoute from "./GuestRoute";
 import Layout from "../layout/pages/Layout";
+import ProjectsPage from "../features/projects/pages/ProjectsPage";
 
 export default function Router() {
   return (
@@ -19,7 +20,7 @@ export default function Router() {
       {/* App: للي عامل login بس */}
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route path="/projects" element={<p>Projects</p>} />
+          <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/statistics" element={<p>Statistics</p>} />
           <Route path="/projects/:projectId">
             <Route index element={<Navigate to="epics" replace />} />
