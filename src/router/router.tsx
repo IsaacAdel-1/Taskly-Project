@@ -5,6 +5,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import GuestRoute from "./GuestRoute";
 import Layout from "../layout/pages/Layout";
 import ProjectsPage from "../features/projects/pages/ProjectsPage";
+import AddNewProject from "../features/projects/pages/AddNewProject";
 
 export default function Router() {
   return (
@@ -21,6 +22,7 @@ export default function Router() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/project/add" element={<AddNewProject />} />
           <Route path="/statistics" element={<p>Statistics</p>} />
           <Route path="/projects/:projectId">
             <Route index element={<Navigate to="epics" replace />} />
