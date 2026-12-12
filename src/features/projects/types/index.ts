@@ -3,3 +3,12 @@ export type ProjectCardProps = {
   ProjectSummary: string;
   date: string;
 };
+
+export type ApiProject = {
+  id: string;
+  name: string;
+  description: string | null;
+  created_at: string;
+  created_by: string;
+  updated_at: string;
+};
