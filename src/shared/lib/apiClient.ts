@@ -58,8 +58,9 @@ export async function apiClient(
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  const text = await response.text();
 
-  const data = await response.json();
+  const data = text ? JSON.parse(text) : null;
 
   if (!response.ok) {
     throw new Error(data.message || data.msg || "Something Went Wrong");
