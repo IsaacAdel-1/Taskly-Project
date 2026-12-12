@@ -7,11 +7,13 @@ import BottomNav from "../components/BottomNavigationBar";
 export default function Layout() {
   const [OpenSidebar, setOpenSidebar] = useState(true);
   return (
-    <div className="w-dvw">
+    <div className="min-h-dvh w-full">
       <Sidebar OpenSidebar={OpenSidebar} setOpenSidebar={setOpenSidebar} />
-      <div className={`h-dvh ${OpenSidebar ? "md:ms-64" : "md:ms-20"} `}>
+      <div
+        className={`flex min-h-dvh flex-col ${OpenSidebar ? "md:ms-64" : "md:ms-20"} `}
+      >
         <Navbar />
-        <div className="h-full w-full bg-canvas">
+        <div className="h-full w-full bg-canvas pb-8">
           <Outlet />{" "}
         </div>
         <div className="md:hidden">

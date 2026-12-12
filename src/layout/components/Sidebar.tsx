@@ -8,6 +8,10 @@ import Logout from "../../assets/icons/Logoutsvg.svg?react";
 import ThreeDashes from "../../assets/icons/threeDashes.svg?react";
 import DeleteCookies from "../utils/DeleteCookies";
 import { Link } from "react-router";
+import { useMatch } from "react-router";
+import { getProjectById } from "../../features/projects/api/getSingleProject";
+import { useEffect, useState } from "react";
+import type { ApiProject } from "../../features/projects/types";
 
 export default function Sidebar({
   OpenSidebar,
@@ -20,6 +24,19 @@ export default function Sidebar({
     { icon: <Folder />, label: "Projects", to: "/projects" },
     { icon: <BarCharts />, label: "My Statistics", to: "/projects" },
   ];
+  const match = useMatch("/projects/:projectId/*");
+  const projectId = match?.params.projectId;
+  const [project, setProject] = useState<ApiProject | null>(null);
+
+  useEffect(() => {
+    if (!projectId) {
+      setProject(null);
+      return;
+    }
+    getProjectById(projectId)
+      .then(setProject)
+      .catch(() => setProject(null));
+  }, [projectId]);
   return (
     <div
       className={twMerge(
@@ -29,15 +46,17 @@ export default function Sidebar({
       )}
     >
       <div>
-        <header className="mb-8 flex items-center gap-2 px-2 py-1">
-          <Logo className="" />
+        <header
+          className={`mb-8 flex items-center ${OpenSidebar && "gap-2"} px-2 py-1`}
+        >
+          <Logo className="size-6 shrink-0" />
           <h2
             className={`text-[20px] font-bold text-navy-700 ${!OpenSidebar && "hidden"}`}
           >
             TASKLY
           </h2>
           <div
-            className={`${OpenSidebar ? "ms-20" : "ms-2.75"} cursor-pointer p-1`}
+            className={`${OpenSidebar ? "ms-20" : "ms-1"} cursor-pointer p-1`}
             onClick={() => setOpenSidebar((prev) => !prev)}
           >
             <ThreeDashes />
@@ -60,9 +79,14 @@ export default function Sidebar({
           </ul>
         </div>
 
-        <div className="mt-4 border-t border-ink-300 pt-6">
-          <ActiveProjectNav projectName="Isaac" OpenSidebar={OpenSidebar} />
-        </div>
+        {project && (
+          <div className="mt-4 border-t border-ink-300 pt-6">
+            <ActiveProjectNav
+              projectName={project?.name}
+              OpenSidebar={OpenSidebar}
+            />
+          </div>
+        )}
       </div>
       {/* End Section of Sidebar */}
       <div className="flex flex-col">
