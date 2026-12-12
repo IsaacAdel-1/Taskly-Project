@@ -16,7 +16,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
             <Link
               to={item.href}
               className={twMerge(
-                index % 2 !== 0 && "font-bold text-navy-700",
+                index % 2 !== 0 && "text-[12px] font-bold text-navy-700",
                 "text-[12px] font-bold text-gray-500",
               )}
             >
@@ -25,8 +25,8 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
           ) : (
             <span
               className={twMerge(
-                `text-gray-900`,
-                index % 2 !== 0 && "font-bold text-navy-700",
+                `text-[12px] text-gray-900`,
+                index % 2 !== 0 && "text-[12px] font-bold text-navy-700",
               )}
             >
               {item.label}
