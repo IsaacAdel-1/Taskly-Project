@@ -1,9 +1,9 @@
 import { type LucideIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 type ButtonProps = ComponentProps<"button"> & {
-  label: string;
+  label: string | ReactNode;
   icon?: LucideIcon;
   variant?: "primary" | "dark";
   style?: string;

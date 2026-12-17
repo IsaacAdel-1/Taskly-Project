@@ -1,7 +1,11 @@
 import { getCookie } from "../../features/auth/utils/getFromCookies";
 import Avatar from "../../shared/components/Avatar";
-
-export default function Navbar() {
+import BurgerMeal from "../../assets/icons/threeDashes.svg?react";
+export default function Navbar({
+  setOpenSidebar,
+}: {
+  setOpenSidebar: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
   const userName = getCookie("user_name") ? getCookie("user_name") : null;
   const jobTitle = getCookie("job_title");
   return (
@@ -15,9 +19,10 @@ export default function Navbar() {
             {jobTitle}
           </p>
         </div>
-        <p className="truncate-[-.2px] font-bold text-navy-700 md:hidden">
-          TASKLY
-        </p>
+        <div className="flex items-center gap-2 md:hidden">
+          <BurgerMeal onClick={() => setOpenSidebar((prev) => !prev)} />
+          <p className="truncate-[-.2px] font-bold text-navy-700">TASKLY</p>
+        </div>
 
         <Avatar name={userName ?? ""} type="solid" className="rounded-lg" />
       </div>
