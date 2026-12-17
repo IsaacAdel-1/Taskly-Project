@@ -6,6 +6,8 @@ import AuthHeader from "../AuthHeader";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { apiClient } from "../../../../shared/lib/apiClient";
+import { Link, useNavigate } from "react-router";
+import { setAuthCookies } from "../../utils/cookies";
 
 export default function LoginForm() {
   const LoginSchema = z.object({
@@ -20,7 +22,7 @@ export default function LoginForm() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({ resolver: zodResolver(LoginSchema) });
-
+  const navigate = useNavigate();
   const onSubmit = async (data: LoginForm) => {
     try {
       const body = { email: data.email, password: data.password };
@@ -30,21 +32,14 @@ export default function LoginForm() {
         body,
       );
 
-      const storage = data.rememberMe ? localStorage : sessionStorage;
-      storage.setItem("user", JSON.stringify(response));
-      if (storage === localStorage) {
-        const ONE_MONTH = 30 * 24 * 60 * 60 * 1000;
-        localStorage.setItem(
-          "session_expires_at",
-          String(Date.now() + ONE_MONTH),
-        );
-      }
-    } catch (error) {
+      setAuthCookies(response, data.rememberMe ?? false);
+      navigate("/projects");
+    } catch {
       setError("root", { message: "Invalid email or password" });
     }
   };
   return (
-    <div className="">
+    <div>
       <AuthHeader />
       <div className="mx-auto mt-36.75 mb-20 w-120 p-12 shadow-sm">
         <header className="flex w-fit flex-col justify-center">
@@ -102,13 +97,18 @@ export default function LoginForm() {
             disabled={isSubmitting}
           />
         </form>
-
+        {errors.root && (
+          <p className="text-sm text-error">{errors.root.message}</p>
+        )}
         <p className="mt-16.5 text-center text-[14px] text-ink-600">
           Don't have an account?{" "}
-          <button className="cursor-pointer font-semibold text-navy-700">
+          <Link
+            to="/sign-up"
+            className="cursor-pointer font-semibold text-navy-700"
+          >
             {" "}
             Sign Up?
-          </button>
+          </Link>
         </p>
       </div>
     </div>

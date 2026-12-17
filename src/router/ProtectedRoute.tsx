@@ -1,8 +1,8 @@
 import { Navigate, Outlet } from "react-router";
-import { getSession } from "../features/auth/lib/session";
+import { getCookie } from "../features/auth/utils/getFromCookies";
 
 export default function ProtectedRoute() {
-  const user = getSession();
+  const user = getCookie("user_name");
 
   if (!user) return <Navigate to="/login" replace />;
   return <Outlet />;

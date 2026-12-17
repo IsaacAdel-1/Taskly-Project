@@ -28,6 +28,7 @@ export default function Input({
         placeholder={placeholder}
         className={twMerge(clsx("px-4", className, error && "ring-error"))}
         type={type}
+
         {...props}
         id={inputId}
       />

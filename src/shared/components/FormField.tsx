@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
 type FormFieldProps = {
-  label?: string;
+  label?: string | ReactNode;
   error?: string;
   htmlFor: string;
   hint?: string;
