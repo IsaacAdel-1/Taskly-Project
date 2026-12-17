@@ -12,8 +12,11 @@ export default function Layout() {
       <div
         className={`flex min-h-dvh flex-col ${OpenSidebar ? "md:ms-64" : "md:ms-20"} `}
       >
-        <Navbar />
-        <div className="h-full w-full bg-canvas pb-8">
+        <Navbar setOpenSidebar={setOpenSidebar} />
+        <div
+          className="w-full flex-1 bg-canvas pb-8"
+          onClick={() => setOpenSidebar(false)}
+        >
           <Outlet />{" "}
         </div>
         <div className="md:hidden">

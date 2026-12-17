@@ -2,6 +2,7 @@ export type ProjectCardProps = {
   projectTitle: string;
   ProjectSummary: string;
   date: string;
+  id: string;
 };
 
 export type ApiProject = {

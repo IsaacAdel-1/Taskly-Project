@@ -7,7 +7,7 @@ import DetailsIcon from "../../assets/icons/Detailssvg.svg?react";
 
 export default function BottomNav() {
   const { projectId } = useParams<{ projectId: string }>();
-  const base = projectId ? `/project/${projectId}` : null;
+  const base = projectId ? `/projects/${projectId}` : null;
 
   const items = [
     { label: "Epics", Icon: EpicsIcon, to: base && `${base}/epics` },

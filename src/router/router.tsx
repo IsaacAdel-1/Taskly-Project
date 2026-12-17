@@ -29,7 +29,7 @@ export default function Router() {
             <Route path="epics" element={<p>Epics</p>} />
             <Route path="tasks" element={<p>Tasks</p>} />
             <Route path="members" element={<p>Members</p>} />
-            <Route path="details" element={<p>Details</p>} />
+            <Route path="edit" element={<p>Details</p>} />
           </Route>
         </Route>
       </Route>

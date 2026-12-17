@@ -10,20 +10,27 @@ export default function ProjectsPage() {
   const [projects, setProjects] = useState<ApiProject[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-
+  const loadProjects = async () => {
+    setIsError(false);
+    setIsLoading(true);
+    try {
+      const data = await GetProjects();
+      setProjects(data);
+    } catch {
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   useEffect(() => {
-    GetProjects()
-      .then((data) => {
-        setProjects(data);
-      })
-      .catch(() => setIsError(true))
-      .finally(() => setIsLoading(false));
+    loadProjects();
   }, []);
   if (isLoading) return <LoadingProjects />;
-  if (isError) return <ProjectsError />;
+  if (isError) return <ProjectsError loadProjects={loadProjects} />;
   if (projects.length < 1) return <NoProjects />;
   return (
     <div>
+      {/* <NoProjects /> */}
       <ProjectsExist projects={projects} />
     </div>
   );

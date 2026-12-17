@@ -6,6 +6,7 @@ export default function ProjectCard({
   projectTitle,
   ProjectSummary,
   date,
+  id,
 }: ProjectCardProps) {
   const CreatedAt = new Date(date).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -16,7 +17,9 @@ export default function ProjectCard({
     <div className="rounded-lg border border-[#C3C6D633] bg-canvas-alt p-6">
       <div>
         <h2 className="text-[18px] font-semibold text-navy-700">
-          {projectTitle}
+          <Link to={`/projects/${id}/epics`} className="hover:underline">
+            {projectTitle}
+          </Link>
         </h2>
         <p className="mt-2 line-clamp-3 text-[14px] text-ink-700">
           {ProjectSummary}
@@ -27,7 +30,10 @@ export default function ProjectCard({
             const isEdit = link.label === "Edit";
             return (
               <li className={`${isEdit && "max-lg:hidden"} `}>
-                <Link to={link.path} className="flex items-center gap-1">
+                <Link
+                  to={`/projects/${id}/${link.path}`}
+                  className="flex items-center gap-1"
+                >
                   <link.icon />
                   <p className="text-[10px] font-bold text-navy-700">
                     {link.label}

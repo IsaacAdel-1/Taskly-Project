@@ -1,7 +1,11 @@
 import SomethingWentError from "../../../assets/icons/SomethingWentError.svg?react";
 import Button from "../../../shared/components/Button";
 
-export default function ProjectsError() {
+export default function ProjectsError({
+  loadProjects,
+}: {
+  loadProjects: () => void;
+}) {
   return (
     <div className="pt-50">
       <SomethingWentError className="m-auto" />
@@ -19,6 +23,9 @@ export default function ProjectsError() {
           label="Retry Connection"
           variant="dark"
           style="rounded-[2px] mt-6 px-6 py-2.5 text-canvas-alt "
+          onClick={() => {
+            loadProjects();
+          }}
         />
       </div>
     </div>

@@ -5,13 +5,14 @@ import ActiveProjectNav from "./ActiveProjectNav";
 import { twMerge } from "tailwind-merge";
 import LeftArrow from "../../assets/icons/RightArrow.svg?react";
 import Logout from "../../assets/icons/Logoutsvg.svg?react";
-import ThreeDashes from "../../assets/icons/threeDashes.svg?react";
-import DeleteCookies from "../utils/DeleteCookies";
+// import ThreeDashes from "../../assets/icons/threeDashes.svg?react";
+
 import { Link } from "react-router";
 import { useMatch } from "react-router";
 import { getProjectById } from "../../features/projects/api/getSingleProject";
 import { useEffect, useState } from "react";
 import type { ApiProject } from "../../features/projects/types";
+import { useLogout } from "../../features/auth/hooks/useLogout";
 
 export default function Sidebar({
   OpenSidebar,
@@ -24,6 +25,7 @@ export default function Sidebar({
     { icon: <Folder />, label: "Projects", to: "/projects" },
     { icon: <BarCharts />, label: "My Statistics", to: "/projects" },
   ];
+  const { handleLogout, isLoggingOut } = useLogout();
   const match = useMatch("/projects/:projectId/*");
   const projectId = match?.params.projectId;
   const [project, setProject] = useState<ApiProject | null>(null);
@@ -42,7 +44,6 @@ export default function Sidebar({
       className={twMerge(
         `" fixed flex h-dvh w-[256px] flex-col justify-between bg-tint-400 p-4`,
         `${!OpenSidebar && "max-md:hidden md:w-19.75"}`,
-        `max-md:hidden`,
       )}
     >
       <div>
@@ -55,12 +56,12 @@ export default function Sidebar({
           >
             TASKLY
           </h2>
-          <div
+          {/* <div
             className={`${OpenSidebar ? "ms-20" : "ms-1"} cursor-pointer p-1`}
             onClick={() => setOpenSidebar((prev) => !prev)}
           >
             <ThreeDashes />
-          </div>
+          </div> */}
         </header>
 
         <div>
@@ -101,7 +102,8 @@ export default function Sidebar({
         </button>
         <button
           className="flex items-center gap-3 px-3 py-2.5 text-[14px] text-error"
-          onClick={() => DeleteCookies()}
+          onClick={() => handleLogout()}
+          disabled={isLoggingOut}
         >
           <Logout />
           <p className={`${!OpenSidebar && "hidden"}`}> Logout </p>
