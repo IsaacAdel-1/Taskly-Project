@@ -2,12 +2,12 @@ import { useForm } from "react-hook-form";
 import Button from "../../../../shared/components/Button";
 import FormField from "../../../../shared/components/FormField";
 import Input from "../../../../shared/components/Input";
-import AuthHeader from "../AuthHeader";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { apiClient } from "../../../../shared/lib/apiClient";
 import { Link, useNavigate } from "react-router";
 import { setAuthCookies } from "../../utils/cookies";
+import AuthLayout from "../AuthLayout";
 
 export default function LoginForm() {
   const LoginSchema = z.object({
@@ -39,78 +39,71 @@ export default function LoginForm() {
     }
   };
   return (
-    <div>
-      <AuthHeader />
-      <div className="mx-auto mt-36.75 mb-20 w-120 p-12 shadow-sm">
-        <header className="flex w-fit flex-col justify-center">
-          <h2 className="w-full text-center text-[30px] font-semibold text-navy-700">
-            Welcome Back
-          </h2>
-          <p className="mt-2 w-fit text-center text-[14px] text-ink-600">
-            Please enter your details to access your workspace
-          </p>
-        </header>
-
-        <form
-          className="mt-10 flex w-full flex-col gap-6"
-          onSubmit={handleSubmit(onSubmit)}
+    <AuthLayout
+      header="Welcome Back"
+      p="Please enter your details to access your workspace"
+      FormClasses="max-md:max-w-85.5 max-md:px-6"
+      headerPosition="center"
+    >
+      <form
+        className="mt-10 flex w-full flex-col gap-6"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <FormField
+          htmlFor="email"
+          label="Email"
+          className=""
+          error={errors.email?.message}
         >
-          <FormField
-            htmlFor="email"
-            label="Email"
-            className=""
-            error={errors.email?.message}
-          >
-            <Input
-              {...register("email")}
-              placeholder="yourname@company.com"
-              className="h-12 w-full rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400"
-            />
-          </FormField>
+          <Input
+            {...register("email")}
+            placeholder="yourname@company.com"
+            className="h-12 w-full rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400"
+          />
+        </FormField>
 
-          <FormField
-            htmlFor="password"
-            label="Password"
-            error={errors.password?.message}
-            className=""
-          >
-            <Input
-              {...register("password")}
-              type="password"
-              placeholder="Password"
-              className="h-12 w-full rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400"
-            />
-          </FormField>
+        <FormField
+          htmlFor="password"
+          label="Password"
+          error={errors.password?.message}
+          className=""
+        >
+          <Input
+            {...register("password")}
+            type="password"
+            placeholder="Password"
+            className="h-12 w-full rounded-sm bg-brand-100 px-4 pt-3.5 pb-2.5 placeholder:font-['Inter'] placeholder:text-[16px] placeholder:font-normal placeholder:text-ink-400"
+          />
+        </FormField>
 
-          <div className="flex items-center justify-between">
-            <div className="flex gap-2">
-              <input type="checkbox" {...register("rememberMe")} />
-              <label className="font-medium text-ink-700">Remember Me</label>
-            </div>
-
-            <p className="font-medium text-navy-700">Forgot Password?</p>
+        <div className="flex items-center justify-between">
+          <div className="flex gap-2">
+            <input type="checkbox" {...register("rememberMe")} />
+            <label className="font-medium text-ink-700">Remember Me</label>
           </div>
 
-          <Button
-            label="Log In"
-            style="text-canvas-alt font-bold rounded-lg"
-            disabled={isSubmitting}
-          />
-        </form>
-        {errors.root && (
-          <p className="text-sm text-error">{errors.root.message}</p>
-        )}
-        <p className="mt-16.5 text-center text-[14px] text-ink-600">
-          Don't have an account?{" "}
-          <Link
-            to="/sign-up"
-            className="cursor-pointer font-semibold text-navy-700"
-          >
-            {" "}
-            Sign Up?
-          </Link>
-        </p>
-      </div>
-    </div>
+          <p className="font-medium text-navy-700">Forgot Password?</p>
+        </div>
+
+        <Button
+          label="Log In"
+          style="text-canvas-alt font-bold rounded-lg"
+          disabled={isSubmitting}
+        />
+      </form>
+      {errors.root && (
+        <p className="text-sm text-error">{errors.root.message}</p>
+      )}
+      <p className="mt-16.5 text-center text-[14px] text-ink-600">
+        Don't have an account?{" "}
+        <Link
+          to="/sign-up"
+          className="cursor-pointer font-semibold text-navy-700"
+        >
+          {" "}
+          Sign Up?
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }

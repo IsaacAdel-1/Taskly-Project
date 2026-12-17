@@ -6,19 +6,19 @@ import GuestRoute from "./GuestRoute";
 import Layout from "../layout/pages/Layout";
 import ProjectsPage from "../features/projects/pages/ProjectsPage";
 import AddNewProject from "../features/projects/pages/AddNewProject";
+import ResetPassword from "../features/auth/components/forms/ResetPassword";
 
 export default function Router() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/projects" replace />} />
 
-      {/* Auth: للي مش عامل login بس */}
       <Route element={<GuestRoute />}>
         <Route path="/sign-up" element={<SignUpForm />} />
         <Route path="/login" element={<LoginForm />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Route>
 
-      {/* App: للي عامل login بس */}
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/projects" element={<ProjectsPage />} />
