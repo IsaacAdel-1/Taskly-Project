@@ -7,16 +7,21 @@ import Layout from "../layout/pages/Layout";
 import ProjectsPage from "../features/projects/pages/ProjectsPage";
 import AddNewProject from "../features/projects/pages/AddNewProject";
 import ResetPassword from "../features/auth/components/forms/ResetPassword";
+import ForgotPassword from "../features/auth/components/forms/ForgotPassword";
+import RootRedirect from "./RootRedirect";
+import EditExistProject from "../features/projects/pages/EditExistingProject";
+import Members from "../features/members/pages/Members";
 
 export default function Router() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/projects" replace />} />
+      <Route path="/" element={<RootRedirect />} />
 
       <Route element={<GuestRoute />}>
         <Route path="/sign-up" element={<SignUpForm />} />
         <Route path="/login" element={<LoginForm />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Route>
 
       <Route element={<ProtectedRoute />}>
@@ -28,8 +33,8 @@ export default function Router() {
             <Route index element={<Navigate to="epics" replace />} />
             <Route path="epics" element={<p>Epics</p>} />
             <Route path="tasks" element={<p>Tasks</p>} />
-            <Route path="members" element={<p>Members</p>} />
-            <Route path="edit" element={<p>Details</p>} />
+            <Route path="members" element={<Members />} />
+            <Route path="edit" element={<EditExistProject />} />
           </Route>
         </Route>
       </Route>

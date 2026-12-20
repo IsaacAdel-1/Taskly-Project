@@ -13,3 +13,15 @@ export type ApiProject = {
   created_by: string;
   updated_at: string;
 };
+
+export type MemberRole = "owner" | "admin" | "member" | "viewer";
+
+export type ApiMember = {
+  id: string;
+  project_id: string;
+  user_id: string;
+  role: MemberRole;
+  created_at: string;
+  email: string | null;
+  name: string | null;
+};

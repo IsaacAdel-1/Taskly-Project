@@ -1,10 +1,12 @@
-import SomethingWentError from "../../../assets/icons/SomethingWentError.svg?react";
-import Button from "../../../shared/components/Button";
+import SomethingWentError from "../../assets/icons/SomethingWentError.svg?react";
+import Button from "../components/Button";
 
-export default function ProjectsError({
+export default function ErrorPage({
   loadProjects,
+  type,
 }: {
   loadProjects: () => void;
+  type: "projects" | "members";
 }) {
   return (
     <div className="pt-50">
@@ -15,8 +17,9 @@ export default function ProjectsError({
         </p>
 
         <p className="mx-auto mt-2 max-w-md text-ink-700">
-          We're having trouble retrieving your projects right now. Please try
-          again in a moment.
+          We're having trouble retrieving your projects{" "}
+          {type === "members" && "members"} right now. Please try again in a
+          moment.
         </p>
 
         <Button

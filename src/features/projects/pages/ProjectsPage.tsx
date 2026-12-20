@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import LoadingProjects from "./LoadingProjects";
 import NoProjects from "./NoProjects";
-import ProjectsError from "./ProjectsError";
+
 import ProjectsExist from "./ProjectsExist";
 import GetProjects from "../api/projectsApi";
 import type { ApiProject } from "../types";
+import ErrorPage from "../../../shared/pages/ErrorPage";
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<ApiProject[]>([]);
@@ -26,11 +27,10 @@ export default function ProjectsPage() {
     loadProjects();
   }, []);
   if (isLoading) return <LoadingProjects />;
-  if (isError) return <ProjectsError loadProjects={loadProjects} />;
+  if (isError) return <ErrorPage loadProjects={loadProjects} type="projects" />;
   if (projects.length < 1) return <NoProjects />;
   return (
     <div>
-      {/* <NoProjects /> */}
       <ProjectsExist projects={projects} />
     </div>
   );
