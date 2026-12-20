@@ -9,9 +9,9 @@ import { apiClient } from "../../../../shared/lib/apiClient";
 
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
-import AuthHeader from "../AuthHeader";
 import Button from "../../../../shared/components/Button";
 import { Link } from "react-router";
+import AuthLayout from "../AuthLayout";
 
 export default function SignUpForm() {
   const signUpSchema = z
@@ -91,22 +91,19 @@ export default function SignUpForm() {
     }
   };
   return (
-    <div className="">
-      <AuthHeader />
+    <AuthLayout
+      header="Create your workspace"
+      p="Join the editorial approach to task management."
+      headerPosition="center"
+      FormClasses="w-fit px-12 pt-12 pb-4 shadow-sm mt-[55.25px]"
+      headerClasses="text-[30px] font-semibold text-navy-700"
+      pClasses="text-[14px] text-ink-600"
+    >
       <div className="flex flex-col items-center justify-center">
         <form
-          className="mt-4 px-12 pt-12 pb-4 shadow-sm max-md:max-w-97.5 max-md:px-6"
+          className="mt-4 max-md:max-w-97.5 max-md:px-6"
           onSubmit={handleSubmit(onSubmit)}
         >
-          <div className="flex flex-col gap-2 px-17.5 pb-10">
-            <p className="text-[30px] font-semibold text-navy-700">
-              Create your workspace
-            </p>
-            <p className="text-[14px] text-ink-600">
-              Join the editorial approach to task management.
-            </p>
-          </div>
-
           <div className="flex flex-col gap-6">
             <FormField
               htmlFor="name"
@@ -205,6 +202,6 @@ export default function SignUpForm() {
           </p>
         </form>
       </div>
-    </div>
+    </AuthLayout>
   );
 }

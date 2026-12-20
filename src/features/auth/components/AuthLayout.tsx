@@ -8,6 +8,8 @@ export interface AuthLaoutProps {
   children: ReactNode;
   FormClasses?: string;
   headerPosition: "start" | "center";
+  headerClasses?: string;
+  pClasses?: string;
 }
 export default function AuthLayout({
   header,
@@ -15,29 +17,37 @@ export default function AuthLayout({
   children,
   FormClasses,
   headerPosition,
+  headerClasses,
+  pClasses,
 }: AuthLaoutProps) {
   return (
-    <div className="bg-ink-50 pb-10">
+    <div className="min-h-screen bg-ink-50 pb-10">
       <AuthHeader />
       <div
         className={twMerge(
-          `shadow-sm" mx-auto mt-31.5 mb-20 w-120 rounded-lg bg-canvas-alt p-12`,
+          `shadow-sm" mx-auto mb-20 rounded-lg bg-canvas-alt p-12`,
           FormClasses,
         )}
       >
         <header className="flex w-fit flex-col justify-center">
           <h2
-            className={clsx(
-              `w-full text-[30px] font-semibold text-navy-700`,
-              headerPosition === "center" && "text-center",
+            className={twMerge(
+              clsx(
+                `w-full text-[30px] font-semibold text-navy-700`,
+                headerPosition === "center" && "text-center",
+              ),
+              headerClasses,
             )}
           >
             {header}
           </h2>
           <p
-            className={clsx(
-              `mt-2 w-fit text-[14px] text-ink-600`,
-              headerPosition === "center" && "text-center",
+            className={twMerge(
+              clsx(
+                `mt-2 w-fit text-[14px] text-ink-600`,
+                headerPosition === "center" && "text-center",
+              ),
+              pClasses,
             )}
           >
             {p}

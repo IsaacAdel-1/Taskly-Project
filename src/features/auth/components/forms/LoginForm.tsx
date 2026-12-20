@@ -42,7 +42,7 @@ export default function LoginForm() {
     <AuthLayout
       header="Welcome Back"
       p="Please enter your details to access your workspace"
-      FormClasses="max-md:max-w-85.5 max-md:px-6"
+      FormClasses="max-md:max-w-85.5 max-md:px-6 w-120 mt-31.5  "
       headerPosition="center"
     >
       <form
@@ -82,7 +82,9 @@ export default function LoginForm() {
             <label className="font-medium text-ink-700">Remember Me</label>
           </div>
 
-          <p className="font-medium text-navy-700">Forgot Password?</p>
+          <Link to="/forgot-password" className="font-medium text-navy-700">
+            Forgot Password?
+          </Link>
         </div>
 
         <Button

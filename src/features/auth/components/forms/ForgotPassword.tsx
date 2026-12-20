@@ -1,7 +1,7 @@
 import Button from "../../../../shared/components/Button";
 import FormField from "../../../../shared/components/FormField";
 import Input from "../../../../shared/components/Input";
-import AuthHeader from "../AuthHeader";
+
 import GoToLoginArrow from "../../../../assets/icons/GoToLoginArrow.svg?react";
 import z from "zod";
 import { useForm } from "react-hook-form";
@@ -12,6 +12,7 @@ import useCountdown from "../../hooks/useCountdown";
 import EmailSendIcon from "../../../../assets/icons/EmailSendIcon.svg?react";
 import { Link } from "react-router";
 import { getCookie } from "../../utils/getFromCookies";
+import AuthLayout from "../AuthLayout";
 export default function ForgotPassword() {
   const [isSent, setIsSent] = useState(getCookie("isSent") === "true");
   const [sendTimes, setsendTimes] = useState(
@@ -36,27 +37,19 @@ export default function ForgotPassword() {
       document.cookie = "isSent=true; max-age=3600; path=/";
       setsendTimes((prev) => prev + 1);
       document.cookie = `sendingTimes=${sendTimes + 1}; max-age=3600; path=/`;
-      start(30);
+      start(300);
     } catch (error) {
       setError("root", { message: (error as Error).message });
     }
   };
   return (
-    <div className="min-h-screen rounded-lg border bg-ink-50">
-      <AuthHeader />
-      <form
-        className="mx-auto mt-[60.88px] w-fit border-[#C3C6D64D] bg-canvas-alt p-10"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <div className="max-md:text-center">
-          <h2 className="truncate-[-0.4px] text-[30px] font-semibold text-navy-700 max-md:text-[24px]">
-            Forgot password?
-          </h2>
-          <p className="text-[14px] text-ink-700">
-            No worries, we'll send you reset instructions.
-          </p>
-        </div>
-
+    <AuthLayout
+      header="Forgot password?"
+      p="No worries, we'll send you reset instructions."
+      FormClasses=" rounded-lg mx-auto mt-[60.88px] w-fit border-[#C3C6D64D] bg-canvas-alt p-10 "
+      headerPosition="center"
+    >
+      <form className="" onSubmit={handleSubmit(onSubmit)}>
         <div className="mt-8">
           <FormField htmlFor="email" label="Email Address">
             <Input
@@ -68,8 +61,8 @@ export default function ForgotPassword() {
           {errors.email && <p>{errors.email.message}</p>}
           <div className="flex flex-col">
             <Button
-              label={` ${isSubmitting ? "Sending..." : secondsBeforeResend > 0 || sendTimes >= maxSendingTimes || sendTimes >= 1 ? "Resend" : "Send Reset Link"}`}
-              style={`mt-6 text-canvas-alt font-bold disabled:cursor-default ${(secondsBeforeResend > 0 || sendTimes >= maxSendingTimes) && "bg-none bg-ink-300"}`}
+              label={`${isSubmitting ? "Sending..." : secondsBeforeResend > 0 || sendTimes >= maxSendingTimes || sendTimes >= 1 ? "Resend" : "Send Reset Link"}`}
+              style={`mt-6 text-canvas-alt font-bold disabled:cursor-default ${secondsBeforeResend > 0 || sendTimes >= maxSendingTimes ? "bg-none bg-ink-300" : ""}`}
               disabled={
                 isSubmitting ||
                 secondsBeforeResend > 0 ||
@@ -91,12 +84,13 @@ export default function ForgotPassword() {
                   </p>
 
                   <p className="text-[11px] font-bold text-navy-700">
-                    {sendTimes >= 3
+                    {sendTimes >= maxSendingTimes
                       ? "No more resend attempts"
                       : secondsBeforeResend > 0
                         ? `Resend in ${minutes}:${seconds}`
                         : "You can resend now"}{" "}
-                    - {maxSendingTimes - sendTimes > 0 && "left"}
+                    {maxSendingTimes - sendTimes > 0 &&
+                      ` - ${maxSendingTimes - sendTimes} left`}
                   </p>
                 </div>
               </div>
@@ -110,9 +104,9 @@ export default function ForgotPassword() {
           </div>
         </div>
         {errors.root && (
-          <p className="text-[10px] text-error">{errors.root.message}</p>
+          <p className="mt-2 text-[10px] text-error">{errors.root.message}</p>
         )}
       </form>
-    </div>
+    </AuthLayout>
   );
 }
